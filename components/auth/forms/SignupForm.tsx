@@ -3,42 +3,38 @@
 import { cn } from "@/lib/utils";
 import { AuthFooter } from "../AuthFooter";
 import SignupContent from "./SignupContent";
-import { useForm, FieldValues } from "react-hook-form";
-import { useSubmitHandler } from "@/hooks/useSubmitHandler";
+import { useFormManager } from "@/hooks/useFormManager";
 import { useRouter } from "next/navigation";
+import { signupSchema, SignupFormValues } from "@/lib/schemas";
 
 export function SignupForm({ className }: React.ComponentProps<"div">) {
-  const { register, handleSubmit, formState, reset } = useForm();
-  const { createSubmitHandler, showFormErrorToast, ToastComponent } = useSubmitHandler();
   const router = useRouter();
 
-  const signupUser = async (data: FieldValues) => {
-    console.log("data:\n", data);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    reset();
-    setTimeout(() => {
-      router.push("/dashboard");
-    }, 1500);
-  };
-
-  const onValid = createSubmitHandler(signupUser, {
-    loadingTitle: "Registrando usuario... ",
-    successTitle: "¡Usuario registrado!",
-    successMessage: "Su cuenta ha sido registrada con éxito.",
-    errorTitle: "Error en el registro",
-  });
-
-  const onSubmit = handleSubmit(onValid, showFormErrorToast);
+  const { register, formState, onSubmit, ToastComponent, reset } = useFormManager<SignupFormValues>(
+    async (data) => {
+      console.log("data:\n", data);
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      reset();
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 1500);
+    },
+    {
+      schema: signupSchema,
+      submissionConfig: {
+        loadingTitle: "Registrando usuario...",
+        successTitle: "¡Usuario registrado!",
+        successMessage: "Su cuenta ha sido registrada con éxito.",
+        errorTitle: "Error en el registro",
+      },
+    }
+  );
 
   return (
     <div className={cn("flex flex-col gap-6", className)}>
       <ToastComponent />
       <form onSubmit={onSubmit}>
-        <SignupContent
-          register={register}
-          formState={formState}
-        />
+        <SignupContent register={register} formState={formState} />
       </form>
       <AuthFooter />
     </div>
