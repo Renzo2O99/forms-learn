@@ -3,12 +3,13 @@ import { Field, FieldGroup, FieldSeparator } from "@/components/ui/field";
 import { AuthHeader } from "../AuthHeader";
 import { SocialButton } from "../SocialButton";
 import { FormField } from "@/components/shared/FormField";
-import { FieldValues, FormState, UseFormRegister } from "react-hook-form";
+import { FormState, UseFormRegister } from "react-hook-form";
 import { cn } from "@/lib/utils";
+import { SignupFormValues } from "@/lib/schemas";
 
 interface SignupContentProps {
-  register: UseFormRegister<FieldValues>,
-  formState: FormState<FieldValues>
+  register: UseFormRegister<SignupFormValues>;
+  formState: FormState<SignupFormValues>;
 }
 
 export default function SignupContent({ register, formState }: SignupContentProps) {
