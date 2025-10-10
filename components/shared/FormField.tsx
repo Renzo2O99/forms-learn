@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { usePasswordToggle } from "@/hooks/usePasswordToggle";
+import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form";
 
 type FormFieldProps = {
   id: string;
@@ -10,7 +11,7 @@ type FormFieldProps = {
   type: string;
   placeholder: string;
   required?: boolean;
-  error?: string;
+  error?: string | FieldError | Merge<FieldError, FieldErrorsImpl<any>>;
 } & React.ComponentProps<typeof Input>;
 
 export function FormField({
@@ -52,7 +53,7 @@ export function FormField({
         />
         {isPassword && <PasswordToggleIcon disabled={!hasValue} />}
       </div>
-      {error && <p className="text-sm font-medium text-red-500 mt-1">{error}</p>}
+      {error && <p className="text-sm font-medium text-red-500 mt-1">{error as string}</p>}
     </Field>
   );
 }

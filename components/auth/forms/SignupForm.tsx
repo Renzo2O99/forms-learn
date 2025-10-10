@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AuthFooter } from "../shared/AuthFooter";
+import { AuthFooter } from "../AuthFooter";
 import SignupContent from "./SignupContent";
 import { useForm, FieldValues } from "react-hook-form";
 import { useSubmitHandler } from "@/hooks/useSubmitHandler";

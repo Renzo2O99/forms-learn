@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldSeparator } from "@/components/ui/field";
-import { AuthHeader } from "../shared/AuthHeader";
-import { SocialButton } from "../shared/SocialButton";
-import { FormField } from "../shared/FormField";
+import { AuthHeader } from "../AuthHeader";
+import { SocialButton } from "../SocialButton";
+import { FormField } from "@/components/shared/FormField";
 import { FieldValues, FormState, UseFormRegister } from "react-hook-form";
 import { cn } from "@/lib/utils";
 
