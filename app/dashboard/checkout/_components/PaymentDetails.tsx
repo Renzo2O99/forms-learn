@@ -1,16 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { FaCreditCard } from "react-icons/fa";
+import { FaCreditCard, FaFedex } from "react-icons/fa";
 import { BsBank2 } from "react-icons/bs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { RadioGroup } from "@/components/ui/radio-group";
-import BankStepperForm from "./BankStepperForm";
-import CardPaymentStepperForm from "./CardPaymentStepperForm";
 import { UseFormReturn } from "react-hook-form";
 import { PaymentMethodOption } from "./PaymentMethodOption";
+import { Button } from "@/components/ui/button";
+import PaymentStepperForm from "./PaymentStepperForm";
+
+// Importa las configuraciones de los steppers
+import { cardPaymentSteps, cardStepContents } from "./steps/card/card-steps.config";
+import { bankSteps, bankStepContents } from "./steps/bank/bank-steps.config";
 
 interface PaymentDetailsProps {
   form: UseFormReturn<any>;
@@ -51,9 +55,27 @@ export const PaymentDetails = ({ form }: PaymentDetailsProps) => {
         </div>
 
         {methodPayment === "card" ? (
-          <CardPaymentStepperForm form={form} />
+          <PaymentStepperForm
+            form={form}
+            steps={cardPaymentSteps}
+            stepContents={cardStepContents}
+            triggerButton={<Button variant="outline">Ingresar datos de tarjeta</Button>}
+            onFinish={() => {
+              console.table(form.getValues())
+              alert("¡Pago con tarjeta finalizado!")
+            }}
+          />
         ) : (
-          <BankStepperForm form={form} />
+          <PaymentStepperForm
+            form={form}
+            steps={bankSteps}
+            stepContents={bankStepContents}
+            triggerButton={<Button variant="outline">Ingresar datos</Button>}
+            onFinish={() => {
+              console.table(form.getValues())
+              alert("¡Pago con cuenta bancaria finalizado!")
+            }}
+          />
         )}
       </CardContent>
     </Card>
