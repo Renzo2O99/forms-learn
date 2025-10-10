@@ -12,11 +12,15 @@ import {
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { CardPaymentForm } from "./CardPaymentForm";
 import BankStepperForm from "./BankStepperForm";
 import CardPaymentStepperForm from "./CardPaymentStepperForm";
+import { UseFormReturn } from "react-hook-form";
 
-export const PaymentDetails = () => {
+interface PaymentDetailsProps {
+  form: UseFormReturn<any>;
+}
+
+export const PaymentDetails = ({ form }: PaymentDetailsProps) => {
   const [methodPayment, setMethodPayment] = useState("card");
 
   return (
@@ -60,7 +64,11 @@ export const PaymentDetails = () => {
           </RadioGroup>
         </div>
 
-        {methodPayment === "card" ? <CardPaymentStepperForm /> : <BankStepperForm />}
+        {methodPayment === "card" ? (
+          <CardPaymentStepperForm form={form} />
+        ) : (
+          <BankStepperForm form={form} />
+        )}
       </CardContent>
     </Card>
   );

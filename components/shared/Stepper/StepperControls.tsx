@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
-import type { StepperMethods, StepperAPI } from "@/components/stepper";
+import type { DefineProps } from "@/components/stepper";
+import type { Step } from "@/types/stepper";
+import type { Stepper } from "@stepperize/react";
 
 interface StepperControlsProps {
-  Stepper: StepperAPI;
-  methods: StepperMethods;
+  Stepper: DefineProps<Step[]>["Stepper"];
+  methods: Stepper<Step[]>;
   onFinish: () => void;
 }
 

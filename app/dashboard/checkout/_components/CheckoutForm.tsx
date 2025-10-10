@@ -2,8 +2,13 @@ import { DeliveryOptions } from "./DeliveryOptions";
 import { PaymentDetails } from "./PaymentDetails";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { OrderSummary } from "@/components/shared/OrderSummary";
+import { UseFormReturn } from "react-hook-form";
 
-export const CheckoutForm = () => {
+interface CheckoutFormProps {
+  form: UseFormReturn<any>;
+}
+
+export const CheckoutForm = ({ form }: CheckoutFormProps) => {
   return (
     // El <form> se manejará en page.tsx
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -20,7 +25,7 @@ export const CheckoutForm = () => {
 
       {/* Columna Derecha (Resumen) */}
       <div className="space-y-8">
-        <PaymentDetails />
+        <PaymentDetails form={form} />
         <OrderSummary />
       </div>
     </div>

@@ -12,15 +12,21 @@ import type { DefineProps } from "@/components/stepper";
 import type { Step } from "@/types/stepper";
 import type { ReactNode } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import type { FieldValues, UseFormRegister, FormState } from "react-hook-form";
 
 interface StepperFormProps {
   Stepper: DefineProps<Step[]>["Stepper"];
-  stepContents: { [key: string]: React.ComponentType };
+  stepContents: { [key: string]: React.ComponentType<{
+    register: UseFormRegister<FieldValues>;
+    formState: FormState<FieldValues>;
+  }> };
   triggerButton: ReactNode;
   onFinish: () => void;
+  register: UseFormRegister<FieldValues>;
+  formState: FormState<FieldValues>;
 }
 
-export default function StepperForm({ Stepper, stepContents, triggerButton, onFinish }: StepperFormProps) {
+export default function StepperForm({ Stepper, stepContents, triggerButton, onFinish, register, formState }: StepperFormProps) {
   const isMobile = useIsMobile();
 
   return (
@@ -41,7 +47,8 @@ export default function StepperForm({ Stepper, stepContents, triggerButton, onFi
             {methods.switch(
               Object.keys(stepContents).reduce((acc, key) => {
                 const Component = stepContents[key];
-                acc[key] = () => <Component />;
+                // ¡Este es el cambio clave! Pasamos las props.
+                acc[key] = () => <Component register={register} formState={formState} />;
                 return acc;
               }, {} as any)
             )}

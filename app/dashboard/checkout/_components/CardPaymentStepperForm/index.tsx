@@ -3,6 +3,7 @@ import StepperForm from "@/components/shared/Stepper/StepperForm";
 import CardInfoStep from "./steps/CardInfoStep";
 import CardSecurityStep from "./steps/CardSecurityStep";
 import { Button } from "@/components/ui/button";
+import { UseFormReturn } from "react-hook-form";
 
 const cardPaymentSteps = [
   {
@@ -32,15 +33,21 @@ const stepContents = {
   "step-3": ConfirmationStep,
 };
 
-export default function CardPaymentStepperForm() {
+export default function CardPaymentStepperForm({ form }: { form: UseFormReturn<any> }) {
   const { Stepper } = useStepper(cardPaymentSteps);
+  const { register, formState } = form;
 
   return (
     <StepperForm
       Stepper={Stepper}
       stepContents={stepContents}
       triggerButton={<Button variant="outline">Ingresar datos de tarjeta</Button>}
-      onFinish={() => alert("¡Pago con tarjeta finalizado!")}
+      onFinish={() => {
+        console.table(form.getValues())
+        alert("¡Pago con tarjeta finalizado!")
+      }}
+      register={register}
+      formState={formState}
     />
   );
 }

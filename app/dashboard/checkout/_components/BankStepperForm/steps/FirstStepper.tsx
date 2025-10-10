@@ -1,12 +1,25 @@
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { FormField } from "@/components/shared/FormField";
+import { FieldValues, UseFormRegister, FormState } from "react-hook-form";
 
-export default function FirstStepper() {
+interface StepProps {
+  register: UseFormRegister<FieldValues>;
+  formState: FormState<FieldValues>;
+}
+
+export default function FirstStepper({ register, formState }: StepProps) {
+  const { errors } = formState;
+
   return (
-    <div className="min-h-35 my-0 md:my-5 min-w-30 flex justify-center items-center">
+    <div className="min-h-35 my-0 md:my-5 flex justify-center items-center">
       <div className="space-y-4 w-full lg:max-w-1/2">
-        <Label htmlFor="owner-name">Nombre de propietario</Label>
-        <Input id="owner-name" placeholder="John Doe" />
+        <FormField
+          id="ownerName"
+          label="Nombre de propietario"
+          type="text"
+          placeholder="John Doe"
+          {...register("ownerName")}
+          error={errors.ownerName?.message}
+        />
       </div>
     </div>
   );
