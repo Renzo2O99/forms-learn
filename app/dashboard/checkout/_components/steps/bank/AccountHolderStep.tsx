@@ -6,7 +6,7 @@ interface StepProps {
   formState: FormState<FieldValues>;
 }
 
-const firstStepperFields: FormFieldConfig[] = [
+const accountHolderFields: FormFieldConfig[] = [
   {
     id: "ownerName",
     label: "Nombre de propietario",
@@ -16,6 +16,6 @@ const firstStepperFields: FormFieldConfig[] = [
   }
 ];
 
-export default function FirstStepper({ register, formState }: StepProps) {
-  return <FormStepLayout register={register} formState={formState} fields={firstStepperFields} />;
+export default function AccountHolderStep({ register, formState }: StepProps) {
+  return <FormStepLayout register={register} formState={formState} fields={accountHolderFields} />;
 }
