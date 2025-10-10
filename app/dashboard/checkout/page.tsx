@@ -1,19 +1,28 @@
 "use client";
 
 import { CheckoutForm } from "./_components/CheckoutForm";
-// Importaciones para React Hook Form (próximo paso)
 import { useForm } from "react-hook-form";
-// import { Form } from "@/components/ui/form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { checkoutSchema, CheckoutFormValues } from "@/lib/schemas";
 
 export default function CheckoutPage() {
-  const form = useForm();
-  const onSubmit = (data: any) => console.log(data);
+  const form = useForm<CheckoutFormValues>({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      email: "",
+      cardName: "",
+      cardNumber: "",
+      expirationDate: "",
+      cvc: "",
+      ownerName: "",
+      accountNumber: "",
+    }
+  });
+  const onSubmit = (data: CheckoutFormValues) => console.log(data);
 
   return (
-    // <Form {...form}>
     <form onSubmit={form.handleSubmit(onSubmit)}>
       <CheckoutForm form={form} />
     </form>
-    // </Form>
   );
 }

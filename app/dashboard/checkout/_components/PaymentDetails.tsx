@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FaCreditCard, FaFedex } from "react-icons/fa";
+import { FaCreditCard } from "react-icons/fa";
 import { BsBank2 } from "react-icons/bs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -11,13 +11,14 @@ import { UseFormReturn } from "react-hook-form";
 import { PaymentMethodOption } from "./PaymentMethodOption";
 import { Button } from "@/components/ui/button";
 import PaymentStepperForm from "./PaymentStepperForm";
+import { CheckoutFormValues } from "@/lib/schemas";
 
 // Importa las configuraciones de los steppers
 import { cardPaymentSteps, cardStepContents } from "./steps/card/card-steps.config";
 import { bankSteps, bankStepContents } from "./steps/bank/bank-steps.config";
 
 interface PaymentDetailsProps {
-  form: UseFormReturn<any>;
+  form: UseFormReturn<CheckoutFormValues>;
 }
 
 export const PaymentDetails = ({ form }: PaymentDetailsProps) => {

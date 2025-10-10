@@ -3,9 +3,10 @@ import { PaymentDetails } from "./PaymentDetails";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { OrderSummary } from "@/components/shared/OrderSummary";
 import { UseFormReturn } from "react-hook-form";
+import { CheckoutFormValues } from "@/lib/schemas";
 
 interface CheckoutFormProps {
-  form: UseFormReturn<any>;
+  form: UseFormReturn<CheckoutFormValues>;
 }
 
 export const CheckoutForm = ({ form }: CheckoutFormProps) => {

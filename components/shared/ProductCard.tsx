@@ -1,10 +1,5 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import Image from "next/image";
 
 export const ProductCard = () => {
   return (
@@ -12,9 +7,11 @@ export const ProductCard = () => {
       <CardContent className="p-0">
         <div className="flex flex-col md:flex-row">
           <div className="md:w-1/3">
-            <img
+            <Image
               src="https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/refreshed-g203/g203-blue-gallery-2.png?v=1"
               alt="Mouse Logitech G203"
+              width={692}
+              height={519}
               className="w-full h-full object-cover"
             />
           </div>

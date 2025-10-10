@@ -14,19 +14,19 @@ import type { ReactNode } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { FieldValues, UseFormRegister, FormState } from "react-hook-form";
 
-interface StepperFormProps {
+interface StepperFormProps<TFieldValues extends FieldValues> {
   Stepper: DefineProps<Step[]>["Stepper"];
   stepContents: { [key: string]: React.ComponentType<{
-    register: UseFormRegister<FieldValues>;
-    formState: FormState<FieldValues>;
+    register: UseFormRegister<TFieldValues>;
+    formState: FormState<TFieldValues>;
   }> };
   triggerButton: ReactNode;
   onFinish: () => void;
-  register: UseFormRegister<FieldValues>;
-  formState: FormState<FieldValues>;
+  register: UseFormRegister<TFieldValues>;
+  formState: FormState<TFieldValues>;
 }
 
-export default function StepperForm({ Stepper, stepContents, triggerButton, onFinish, register, formState }: StepperFormProps) {
+export default function StepperForm<TFieldValues extends FieldValues>({ Stepper, stepContents, triggerButton, onFinish, register, formState }: StepperFormProps<TFieldValues>) {
   const isMobile = useIsMobile();
 
   return (
@@ -50,7 +50,7 @@ export default function StepperForm({ Stepper, stepContents, triggerButton, onFi
                 // ¡Este es el cambio clave! Pasamos las props.
                 acc[key] = () => <Component register={register} formState={formState} />;
                 return acc;
-              }, {} as any)
+              }, {} as Record<string, () => React.ReactNode>)
             )}
 
             <DialogFooter className="sm:justify-end">

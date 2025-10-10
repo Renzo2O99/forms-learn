@@ -1,13 +1,14 @@
 import { useStepper } from "@/hooks/useStepper";
 import StepperForm from "@/components/shared/Stepper/StepperForm";
-import { UseFormReturn } from "react-hook-form";
+import { FormState, UseFormRegister, UseFormReturn } from "react-hook-form";
 import { Step } from "@/types/stepper";
 import { ReactNode } from "react";
+import { CheckoutFormValues } from "@/lib/schemas";
 
 interface PaymentStepperFormProps {
-  form: UseFormReturn<any>;
+  form: UseFormReturn<CheckoutFormValues>;
   steps: Step[];
-  stepContents: { [key: string]: React.ComponentType<any> };
+  stepContents: { [key: string]: React.ComponentType<{ register: UseFormRegister<CheckoutFormValues>; formState: FormState<CheckoutFormValues>; }>; };
   triggerButton: ReactNode;
   onFinish: () => void;
 }

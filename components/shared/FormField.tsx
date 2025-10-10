@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { usePasswordToggle } from "@/hooks/usePasswordToggle";
-import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form";
+import { FieldError, FieldErrorsImpl, Merge, FieldValues } from "react-hook-form";
 
 type FormFieldProps = {
   id: string;
@@ -11,7 +11,7 @@ type FormFieldProps = {
   type: string;
   placeholder: string;
   required?: boolean;
-  error?: string | FieldError | Merge<FieldError, FieldErrorsImpl<any>>;
+  error?: string | FieldError | Merge<FieldError, FieldErrorsImpl<FieldValues>>;
 } & React.ComponentProps<typeof Input>;
 
 export function FormField({

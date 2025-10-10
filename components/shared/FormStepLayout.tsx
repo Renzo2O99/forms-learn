@@ -1,21 +1,21 @@
 import { FormField } from "@/components/shared/FormField";
-import { FieldValues, UseFormRegister, FormState } from "react-hook-form";
+import { FieldValues, UseFormRegister, FormState, RegisterOptions, Path } from "react-hook-form";
 
-export type FormFieldConfig = {
+export type FormFieldConfig<TFieldValues extends FieldValues> = {
   id: string;
   label: string;
   type: string;
   placeholder: string;
-  validation?: Record<string, any>;
+  validation?: RegisterOptions<TFieldValues>;
 };
 
-interface FormStepLayoutProps {
-  register: UseFormRegister<FieldValues>;
-  formState: FormState<FieldValues>;
-  fields: FormFieldConfig[];
+interface FormStepLayoutProps<TFieldValues extends FieldValues> {
+  register: UseFormRegister<TFieldValues>;
+  formState: FormState<TFieldValues>;
+  fields: FormFieldConfig<TFieldValues>[];
 }
 
-export function FormStepLayout({ register, formState, fields }: FormStepLayoutProps) {
+export function FormStepLayout<TFieldValues extends FieldValues>({ register, formState, fields }: FormStepLayoutProps<TFieldValues>) {
   const { errors } = formState;
 
   return (
@@ -28,7 +28,7 @@ export function FormStepLayout({ register, formState, fields }: FormStepLayoutPr
             label={field.label}
             type={field.type}
             placeholder={field.placeholder}
-            {...register(field.id, field.validation)}
+            {...register(field.id as Path<TFieldValues>, field.validation as RegisterOptions<TFieldValues>)}
             error={errors[field.id]?.message as string}
           />
         ))}
