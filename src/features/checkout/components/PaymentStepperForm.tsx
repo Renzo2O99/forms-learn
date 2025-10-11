@@ -1,4 +1,4 @@
-import StepperForm from "@/components/shared/Stepper/StepperForm";
+import StepperForm from "@/components/shared/stepper/StepperForm";
 import { FormState, UseFormRegister, UseFormReturn } from "react-hook-form";
 import { ReactNode } from "react";
 import { CheckoutFormValues } from "@/lib/schemas";

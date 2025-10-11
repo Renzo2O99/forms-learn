@@ -1,7 +1,7 @@
 "use client";
 
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { ThemeProvider } from "next-themes";
 import React from "react";
 
 export function Providers({ children }: { children: React.ReactNode }) {
