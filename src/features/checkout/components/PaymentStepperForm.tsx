@@ -1,9 +1,9 @@
-import { useStepper } from "@/src/hooks/useStepper";
 import StepperForm from "@/components/shared/Stepper/StepperForm";
 import { FormState, UseFormRegister, UseFormReturn } from "react-hook-form";
-import { Step } from "@/src/types/stepper";
 import { ReactNode } from "react";
-import { CheckoutFormValues } from "@/src/lib/schemas";
+import { CheckoutFormValues } from "@/lib/schemas";
+import { Step } from "@/types/stepper";
+import { useStepper } from "@/hooks/useStepper";
 
 interface PaymentStepperFormProps {
   form: UseFormReturn<CheckoutFormValues>;

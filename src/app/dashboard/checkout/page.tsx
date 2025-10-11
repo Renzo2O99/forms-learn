@@ -1,9 +1,9 @@
 "use client";
 
-import { CheckoutForm } from "./_components/CheckoutForm";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { checkoutSchema, CheckoutFormValues } from "@/src/lib/schemas";
+import { CheckoutFormValues, checkoutSchema } from "@/lib/schemas";
+import { CheckoutForm } from "@/features/checkout/components/CheckoutForm";
 
 export default function CheckoutPage() {
   const form = useForm<CheckoutFormValues>({

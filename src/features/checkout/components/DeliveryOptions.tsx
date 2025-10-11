@@ -5,7 +5,7 @@ import { FaDhl, FaFedex } from "react-icons/fa";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@//lib/utils";
 
 export const DeliveryOptions = () => {
   const [delivery, setDelivery] = useState("fast");

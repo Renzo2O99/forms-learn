@@ -1,6 +1,6 @@
-import ConfirmationStep from "../ConfirmationStep";
-import CardInfoStep from "./CardInfoStep";
-import CardSecurityStep from "./CardSecurityStep";
+import CardInfoStep from "../components/steps/card/CardInfoStep";
+import CardSecurityStep from "../components/steps/card/CardSecurityStep";
+import ConfirmationStep from "../components/steps/ConfirmationStep";
 
 export const cardPaymentSteps = [
   { id: "step-1", title: "Información de la Tarjeta", description: "Ingrese el nombre y número de su tarjeta." },

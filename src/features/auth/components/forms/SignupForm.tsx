@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/src/lib/utils";
+import { cn } from "@//lib/utils";
 import { AuthFooter } from "../AuthFooter";
 import SignupContent from "./SignupContent";
 import { useFormManager } from "@/src/hooks/useFormManager";

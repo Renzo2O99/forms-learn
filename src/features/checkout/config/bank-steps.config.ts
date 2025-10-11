@@ -1,6 +1,6 @@
-import AccountHolderStep from "./AccountHolderStep";
-import AccountDetailsStep from "./AccountDetailsStep";
-import ConfirmationStep from "../ConfirmationStep";
+import AccountDetailsStep from "../components/steps/bank/AccountDetailsStep";
+import AccountHolderStep from "../components/steps/bank/AccountHolderStep";
+import ConfirmationStep from "../components/steps/ConfirmationStep";
 
 export const bankSteps = [
   { id: "step-1", title: "Información Personal", description: "Proporcione su nombre de propietario." },

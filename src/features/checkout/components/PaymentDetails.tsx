@@ -11,11 +11,9 @@ import { UseFormReturn } from "react-hook-form";
 import { PaymentMethodOption } from "./PaymentMethodOption";
 import { Button } from "@/components/ui/button";
 import PaymentStepperForm from "./PaymentStepperForm";
-import { CheckoutFormValues } from "@/src/lib/schemas";
-
-// Importa las configuraciones de los steppers
-import { cardPaymentSteps, cardStepContents } from "./steps/card/card-steps.config";
-import { bankSteps, bankStepContents } from "./steps/bank/bank-steps.config";
+import { CheckoutFormValues } from "@/lib/schemas";
+import { cardPaymentSteps, cardStepContents } from "../config/card-steps.config";
+import { bankStepContents, bankSteps } from "../config/bank-steps.config";
 
 interface PaymentDetailsProps {
   form: UseFormReturn<CheckoutFormValues>;

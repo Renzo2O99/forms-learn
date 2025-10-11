@@ -1,8 +1,8 @@
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { usePasswordToggle } from "@/hooks/usePasswordToggle";
+import { cn } from "@/lib/utils";
 import React, { useState } from "react";
-import { cn } from "@/src/lib/utils";
-import { usePasswordToggle } from "@/src/hooks/usePasswordToggle";
 import { FieldError, FieldErrorsImpl, Merge, FieldValues } from "react-hook-form";
 
 type FormFieldProps = {

@@ -9,10 +9,10 @@ import {
 import StepperNavigation from "./StepperNavigation";
 import StepperControls from "./StepperControls";
 import type { DefineProps } from "@/components/stepper";
-import type { Step } from "@/src/types/stepper";
 import type { ReactNode } from "react";
-import { useIsMobile } from "@/src/hooks/use-mobile";
 import type { FieldValues, UseFormRegister, FormState } from "react-hook-form";
+import { Step } from "@/types/stepper";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface StepperFormProps<TFieldValues extends FieldValues> {
   Stepper: DefineProps<Step[]>["Stepper"];

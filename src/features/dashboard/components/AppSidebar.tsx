@@ -19,8 +19,8 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { cn } from "@/src/lib/utils";
 import * as React from "react";
+import { cn } from "@/lib/utils";
 
 function SidebarHeaderTitle({ className, ...props }: React.ComponentProps<"h1">) {
   return (

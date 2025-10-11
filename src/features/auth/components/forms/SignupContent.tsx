@@ -4,7 +4,7 @@ import { AuthHeader } from "../AuthHeader";
 import { SocialButton } from "../SocialButton";
 import { FormField } from "@/components/shared/FormField";
 import { FormState, UseFormRegister } from "react-hook-form";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@//lib/utils";
 import { SignupFormValues } from "@/src/lib/schemas";
 
 interface SignupContentProps {

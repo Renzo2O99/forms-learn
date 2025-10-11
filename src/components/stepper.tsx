@@ -3,8 +3,8 @@ import * as Stepperize from "@stepperize/react";
 import { type VariantProps, cva } from "class-variance-authority";
 import * as React from "react";
 
-import { cn } from "@/src/lib/utils";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export type StepperVariant = "horizontal" | "vertical" | "circle";
 export type StepperLabelOrientation = "horizontal" | "vertical";
